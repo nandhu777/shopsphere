@@ -1,6 +1,7 @@
 package com.shopsphere.auth.controller;
 
 import com.shopsphere.auth.dto.AuthResponse;
+import com.shopsphere.auth.dto.GoogleLoginRequest;
 import com.shopsphere.auth.dto.LoginRequest;
 import com.shopsphere.auth.dto.RegisterRequest;
 import com.shopsphere.auth.entity.User;
@@ -11,6 +12,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.Map;
 
 @RestController
 @RequestMapping("/auth")
@@ -36,6 +39,21 @@ public class AuthController {
         User user = userRepository.findByEmail(email)
                 .orElseThrow(() -> new RuntimeException("User not found"));
 
-        return ResponseEntity.ok(user);
+        return ResponseEntity.ok(
+                Map.of(
+                        "id", user.getId(),
+                        "firstName", user.getFirstName(),
+                        "lastName", user.getLastName(),
+                        "email", user.getEmail(),
+                        "mobileNumber", user.getMobileNumber(),
+                        "birthDate", user.getBirthDate(),
+                        "role", user.getRole(),
+                        "provider", user.getProvider().name()
+                )
+        );
+    }
+    @PostMapping("/oauth/google")
+    public ResponseEntity<AuthResponse> googleLogin(@Valid @RequestBody GoogleLoginRequest request) {
+        return ResponseEntity.ok(authService.googleLogin(request));
     }
 }
