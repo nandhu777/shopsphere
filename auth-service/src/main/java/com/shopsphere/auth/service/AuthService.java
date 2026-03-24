@@ -6,6 +6,7 @@ import com.shopsphere.auth.dto.LoginRequest;
 import com.shopsphere.auth.dto.RegisterRequest;
 import com.shopsphere.auth.entity.AuthProvider;
 import com.shopsphere.auth.entity.User;
+import com.shopsphere.auth.exception.CustomException;
 import com.shopsphere.auth.repository.UserRepository;
 import com.shopsphere.auth.security.JwtService;
 import lombok.RequiredArgsConstructor;
@@ -28,11 +29,11 @@ public class AuthService {
 
     public AuthResponse register(RegisterRequest request) {
         if (userRepository.existsByEmail(request.getEmail())) {
-            throw new RuntimeException("Email already exists");
+            throw new CustomException("Email already exists");
         }
 
         if (userRepository.existsByMobileNumber(request.getMobileNumber())) {
-            throw new RuntimeException("Mobile number already exists");
+            throw new CustomException("Mobile number already exists");
         }
 
         User user = User.builder()
