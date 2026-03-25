@@ -3,7 +3,6 @@ package com.shopsphere.auth.entity;
 import jakarta.persistence.*;
 import lombok.*;
 
-import com.shopsphere.auth.entity.AuthProvider;
 import java.time.LocalDate;
 
 @Entity
